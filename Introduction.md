@@ -8,6 +8,6 @@ So Barrel is raised to help release reserved IP(or fixed-ip). We are expecting t
 2. docker container prune
 
 ## Details and guarantee
-Barrel will forward server request and client response(from dockerd) by byte stream, it will not try to modify dockerd response. But at some circumstances, result may come from Barrel directly(no request is forwarded to dockerd). Currently there is only one case:
+Barrel will forward server request(to dockerd) and client response(from dockerd) by byte stream, it will not try to modify dockerd response. But at some circumstances, result may come from Barrel directly(no request is forwarded to dockerd). Currently there is only one case:
 * docker container rm
 > Because when we trying to recycle an reserved IP, we must specified the container which owned the IP before by full length container ID(due to design of minions ETCD data structure). However docker container rm accepts partial length container ID or container name, so we must get the container ID before remove it. If the container is not exists and the given key is not a full length container ID, an error will throw and writes to server response. But we guarant the response still follow the protocol of docker container rm response(only missing some dockerd response headers).
