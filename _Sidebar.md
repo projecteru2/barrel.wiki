@@ -1,5 +1,5 @@
 * [HomePage](https://github.com/projecteru2/barrel/wiki/HomePage)
 * [Introduction](https://github.com/projecteru2/barrel/wiki/Introduction)
 * [Install](https://github.com/projecteru2/barrel/wiki/Install)
-* [Quick Start](https://github.com/projecteru2/barrel/wiki/QuickStart)
+* [Quick Start](https://github.com/projecteru2/barrel/wiki/Quick-Start)
 * [Details](https://github.com/projecteru2/barrel/wiki/Details)
