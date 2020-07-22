@@ -2,4 +2,4 @@
 * [Introduction](//github.com/projecteru2/barrel/wiki/Introduction)
 * [Install](//github.com/projecteru2/barrel/wiki/Install)
 * [Quick Start](//github.com/projecteru2/barrel/wiki/Quick-Start)
-* Details
+* [Config](//github.com/projecteru2/barrel/wiki/Config)
