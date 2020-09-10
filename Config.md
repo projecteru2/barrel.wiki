@@ -43,6 +43,7 @@ Description=Eru Docker Proxy
 After=network.target 
 After=network-online.target
 Wants=network-online.target
+Before=docker.service
 
 [Service]
 Type=simple
