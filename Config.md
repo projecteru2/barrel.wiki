@@ -18,8 +18,8 @@ BARREL_HOSTS=unix:///var/run/barrel.sock,https://127.0.0.1:8000
 DOCKERD_SOCKET_PATH=/var/run/docker.sock
 
 # If you want to enable tls, fill the fields below
-BARREL_TLS_CERT_FILE_PATH=${path-to-cert-file}
-BARREL_TLS_KEY_FILE_PATH=${path-to-cert-key-file}
+BARREL_TLS_CERT_FILE_PATH=/etc/docker/tls/server-cert.pem
+BARREL_TLS_KEY_FILE_PATH=/etc/docker/tls/server-key.pem
 
 # Log level, should be DEBUG, INFO, WARN or ERROR
 BARREL_LOG_LEVEL=INFO
