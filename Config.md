@@ -1,5 +1,5 @@
-# barrel.conf is the config file, and it should be placed under /etc/eru/
-Sample of barrel.conf
+# Barrel config
+barrel.conf is the config file, and it should be placed under /etc/eru/
 ```
 # ETCD endpoints addresses is required,
 # you may put multiple addresses split by a comma
@@ -16,6 +16,12 @@ DOCKERD_SOCKET_PATH=/var/run/docker.sock
 # If you want to enable tls, fill the fields below
 BARREL_TLS_CERT_FILE_PATH=${path-to-cert-file}
 BARREL_TLS_KEY_FILE_PATH=${path-to-cert-key-file}
+# Calico environment variables, edit them according to your calico config
+CALICO_LIBNETWORK_NAMESPACE=
+CALICO_LIBNETWORK_VETH_MTU=
+CALICO_LIBNETWORK_LABEL_ENDPOINTS=
+CALICO_LIBNETWORK_CREATE_PROFILES=
+CALICO_LIBNETWORK_LABEL_POLL_TIMEOUT=
 ```
 
 # Systemd config
