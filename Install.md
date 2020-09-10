@@ -1,4 +1,5 @@
 # Install by bin releases
+! WARNING, if you have minions installed already, remember to uninstall it before execute install.sh
 1. Download releases from [Releases](https://github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
 2. Create barrel.conf and eru-barrel.service, you may edit them according to [Config](https://github.com/projecteru2/barrel/wiki/Config)
 * barrel.conf
@@ -28,7 +29,7 @@ LimitNOFILE=65536
 WantedBy=multi-user.target
 WantedBy=docker.service
 ```
-3. Create install.sh and execute it
+3. Create install.sh and execute it, IF you have minions installed, uninstall minions before execute install.sh
 ```
 #!/bin/bash
 declare -a FILES=( 
