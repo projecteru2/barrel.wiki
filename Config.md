@@ -1,5 +1,6 @@
 # Barrel config
-barrel.conf is the config file, and it should be placed under /etc/eru/
+* barrel.conf is the config file, and it should be placed under /etc/eru/
+* Remember to modify calico enviroment variables according to your calico configs
 ```
 # ETCD endpoints addresses is required,
 # you may put multiple addresses split by a comma
