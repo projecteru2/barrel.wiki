@@ -1,5 +1,11 @@
+# Before Install
+* If you have minions or calico libnetwork plugin installed already, remember to uninstall it before execute install.sh<br>
+* Running the following script to check namespace on a machine // TODO
+```
+
+```
+
 # Install by bin releases
-WARNING, if you have minions or calico libnetwork plugin installed already, remember to uninstall it before execute install.sh
 1. Download releases from [Releases](https://github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
 2. Create barrel.conf and eru-barrel.service, you may edit them according to [Config](https://github.com/projecteru2/barrel/wiki/Config)
 * barrel.conf
