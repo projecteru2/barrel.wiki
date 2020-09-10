@@ -28,10 +28,3 @@ DOCKERD_SOCKET_PATH=/var/run/docker.sock
 BARREL_TLS_CERT_FILE_PATH=${path-to-cert-file}
 BARREL_TLS_KEY_FILE_PATH=${path-to-cert-key-file}
 ```
-
-## IP_POOL_Names
-* Indicates fetch fixed ip from which network, you may check it by `docker network ls`
-* Requried for inherit ip from container without label
-```
-MINIONS_IP_POOL_NAMES=clouddev
-```
