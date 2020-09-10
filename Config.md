@@ -55,7 +55,6 @@ LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
-WantedBy=docker.service
 ```
 
 # Replace docker daemon default socket by barrel unix socket
