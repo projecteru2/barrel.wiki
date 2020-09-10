@@ -29,7 +29,7 @@ LimitNOFILE=65536
 WantedBy=multi-user.target
 WantedBy=docker.service
 ```
-3. Create install.sh and execute it, IF you have minions installed, uninstall minions before execute install.sh
+3. Create install.sh and execute it, IF you have minions installed, DO UNINSTALL minions before execute install.sh
 ```
 #!/bin/bash
 declare -a FILES=( 
