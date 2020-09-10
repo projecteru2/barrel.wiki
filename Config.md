@@ -5,9 +5,11 @@
 ### You should edit systemd config of docker.socket(see section of systemd)
 ## Full sample of barrel.conf
 ```
-# ETCD endpoints addresses is required, you may put multiple addresses split by a comma
+# ETCD endpoints addresses is required,
+# you may put multiple addresses split by a comma
 ETCD_ENDPOINTS=http://127.0.0.1:2379
-# the following line is the host addresses of barrel, multiple addresses should be split by a comma
+# the following line is the host addresses of barrel
+# multiple addresses should be split by a comma
 # if you want to use default address of docker, remember to change dockerd socket config
 # if not provided it will have default value of 'unix:///var/run/docker.sock'
 # If you want to enable https, you should also provided with tls certs(see section #TLS certs )
