@@ -29,6 +29,7 @@ LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
+WantedBy=docker.service
 ```
 3. Create install.sh and execute it, IF you have minions installed, DO UNINSTALL minions before execute install.sh
 ```
