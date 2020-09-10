@@ -53,8 +53,8 @@ WantedBy=docker.service
 ```
 
 # Replace docker daemon default socket by barrel unix socket
-## You should edit barrel conf by the guide of the following barrel.conf sample
-## You should edit docker daemon config(/etc/docker/daemon.json)
+* You should edit barrel conf by the guide of the following barrel.conf sample
+* You should edit docker daemon config(/etc/docker/daemon.json)
 ```
 {
 	"hosts": ["unix:///var/run/dockerd.sock","tcp://127.0.0.1:9076"],
