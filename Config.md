@@ -17,6 +17,8 @@ DOCKERD_SOCKET_PATH=/var/run/docker.sock
 # If you want to enable tls, fill the fields below
 BARREL_TLS_CERT_FILE_PATH=${path-to-cert-file}
 BARREL_TLS_KEY_FILE_PATH=${path-to-cert-key-file}
+# Log level, should be DEBUG, INFO, WARN or ERROR
+BARREL_LOG_LEVEL=INFO
 # Calico environment variables, edit them according to your calico config
 CALICO_LIBNETWORK_NAMESPACE=
 CALICO_LIBNETWORK_VETH_MTU=
