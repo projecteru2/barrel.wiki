@@ -46,7 +46,7 @@ WantedBy=docker.service
 ```
 
 ## If you want barrel unix socket to replace default docker socket, you should edit docker.socket as well
-### sample of docker.service when replace barrel 
+### sample of systemd config of docker.service when replace barrel 
 ```
 [Unit]
 Description=Docker Socket for the API
