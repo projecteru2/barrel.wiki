@@ -65,7 +65,7 @@ WantedBy=docker.service
 	"cluster-store": "etcd://127.0.0.1:2379"
 }
 ```
-## You should edit systemd config of docker.socket
+* You should edit systemd config of docker.socket
 ```
 [Unit]
 Description=Docker Socket for the API
