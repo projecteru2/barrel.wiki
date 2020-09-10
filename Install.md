@@ -10,12 +10,14 @@ BARREL_HOSTS=unix:///var/run/barrel.sock
 ```
 
 * eru-barrel.service
+a. eru-barrel should start before docker.service, and want
 ```
 [Unit]
 Description=Eru Docker Proxy
 After=network.target 
 After=network-online.target
 Wants=network-online.target
+Before=docker.service
 
 [Service]
 Type=simple
@@ -27,7 +29,6 @@ LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
-WantedBy=docker.service
 ```
 3. Create install.sh and execute it, IF you have minions installed, DO UNINSTALL minions before execute install.sh
 ```
@@ -66,3 +67,6 @@ echo "===barrel install success==="
 
 # Install from sources
 Download the sources, execute 'make build' under the root, you will have binary under root
+
+# Verify
+You may verify the install by [Quick Start](https://github.com/projecteru2/barrel/wiki/Quick-Start)
