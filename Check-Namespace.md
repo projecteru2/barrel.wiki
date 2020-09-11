@@ -8,27 +8,22 @@ import subprocess
 from string import Template
 import json
 import re
+from typing import List, Tuple, Any
 
 white_spaces_regex = re.compile("\s+")
 
+def run(args: List[str]) -> Tuple[Any, Any]:
+  process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  return process.communicate()
+
 def create_container() -> str:
-  process = subprocess.Popen(
-    ['docker', 'container', 'create', '--network', sys.argv[1], 'nginx'],
-    stdout=subprocess.PIPE, 
-    stderr=subprocess.PIPE
-  )
-  stdout, stderr = process.communicate()
+  stdout, stderr = run(['docker', 'container', 'create', '--network', sys.argv[1], 'nginx'])
   if stdout == b'':
     raise Exception('create container error')
   return stdout[:len(stdout) - 1].decode()
 
 def start_container(id: str):
-  process = subprocess.Popen(
-    ['docker', 'container', 'start', id],
-    stdout=subprocess.PIPE, 
-    stderr=subprocess.PIPE
-  )
-  stdout, stderr = process.communicate()
+  stdout, stderr = run(['docker', 'container', 'start', id])
   if stdout == b'':
     raise Exception(
       Template('start container $id failed, cause = $cause')
@@ -36,12 +31,7 @@ def start_container(id: str):
     )
 
 def inspect_container_addr(id: str) -> str:
-  process = subprocess.Popen(
-    ['docker', 'container', 'inspect', id],
-    stdout=subprocess.PIPE, 
-    stderr=subprocess.PIPE
-  )
-  stdout, stderr = process.communicate()
+  stdout, stderr = run(['docker', 'container', 'inspect', id])
   if stdout == b'':
     raise Exception(
       Template('inspect container $id failed, cause = $cause')
@@ -57,12 +47,7 @@ def inspect_container_addr(id: str) -> str:
   return container_infos[0]['NetworkSettings']['Networks'][sys.argv[1]]['IPAddress']
 
 def look_up_namespace(ip: str) -> str:
-  process = subprocess.Popen(
-    ['calicoctl', 'get', '--all-namespaces', 'weps'],
-    stdout=subprocess.PIPE, 
-    stderr=subprocess.PIPE
-  )
-  stdout, stderr = process.communicate()
+  stdout, stderr = run(['calicoctl', 'get', '--all-namespaces', 'weps'])
   if stdout == b'':
     raise Exception(
       Template('look up namespace by ip $ip failed, cause = $cause')
@@ -78,12 +63,7 @@ def look_up_namespace(ip: str) -> str:
   return ""
 
 def remove_container(id: str):
-  process = subprocess.Popen(
-    ['docker', 'container', 'rm', id, '--force'],
-    stdout=subprocess.PIPE, 
-    stderr=subprocess.PIPE
-  )
-  stdout, stderr = process.communicate()
+  stdout, stderr = run(['docker', 'container', 'rm', id, '--force'])
   if stdout == b'':
     raise Exception(
       Template('remove container $id failed, cause = $cause')
