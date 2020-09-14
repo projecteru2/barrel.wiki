@@ -19,7 +19,7 @@ BARREL_HOSTS=unix:///var/run/barrel.sock,http://127.0.0.1:8000
 # the following line is the dockerd unix socket path
 # if not provided it will have default value of 'unix:///var/run/dockerd.sock'
 # 
-DOCKERD_SOCKET_PATH=/var/run/docker.sock
+DOCKERD_SOCKET_PATH=unix:///var/run/dockerd.sock
 
 # If you want to enable tls, fill the fields below
 #
