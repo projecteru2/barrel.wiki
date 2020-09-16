@@ -3,6 +3,5 @@
 * [Before Start](//github.com/projecteru2/barrel/wiki/Check-Namespace)
 * [Quick Start](//github.com/projecteru2/barrel/wiki/Quick-Start)
 * [Install](//github.com/projecteru2/barrel/wiki/Install)
-  * [Running As Daemon](//github.com/projecteru2/barrel/wiki/Running-As-Daemon)
-  * [Replace Docker Daemon Socket](//github.com/projecteru2/barrel/wiki/Replace-Docker-Daemon-Socket)
 * [Config](//github.com/projecteru2/barrel/wiki/Config)
+* [Replace Docker Daemon Socket](//github.com/projecteru2/barrel/wiki/Replace-Docker-Daemon-Socket)
