@@ -1,7 +1,7 @@
 # Make sure you have calico node running, and minions/calico-libnetwork-plugin is disabled
 
 1. Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
-2. Check your calico node namespace according to [Check Namespace](//github.com/projecteru2/barrel/wiki/Check-Namespace)
+2. Check your calico node namespace according to [Check Namespace](//github.com/projecteru2/barrel/wiki/Before-Install)
 3. Set Environment Variables
 ```
 export ETCD_ENDPOINTS=http://127.0.0.1:2379
