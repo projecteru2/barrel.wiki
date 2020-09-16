@@ -30,9 +30,11 @@ DOCKERD_SOCKET_PATH=unix:///var/run/dockerd.sock
 #
 # BARREL_LOG_LEVEL=INFO
 
-# Calico environment variables, edit them according to your calico config
+# Calico netowrk namespace, using the check namespace script to get it
 #
 # CALICO_LIBNETWORK_NAMESPACE=
+# Other calico environment variables, edit them according to your calico config
+#
 # CALICO_LIBNETWORK_VETH_MTU=
 # CALICO_LIBNETWORK_LABEL_ENDPOINTS=
 # CALICO_LIBNETWORK_CREATE_PROFILES=
