@@ -4,7 +4,7 @@
 ```
 calicoctl node run --node-image="calico/node:release-v3.4" --disable-docker-networking 
 ```
-* Running the [Script](//github.com/projecteru2/barrel/wiki/Check-Namespace) to check namespace on each machine 
+* Running the [Script](//github.com/projecteru2/barrel/wiki/Check-Namespace) to check namespace on each machine, if the namespace is not the value of your host name, add to barrel.conf with CALICO_LIBNETWORK_NAMESPACE=${namespace}
 
 # Install
 1. Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
