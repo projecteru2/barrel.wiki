@@ -1,4 +1,13 @@
-* generate the following scripts and run 'chmod +x install.sh && chmod +x generate_confs.py && ./install.sh ${network_name}', replace network_name with the calico network name on your machine
+* get the binary release and systemd config, put auto install scripts along with them, add execute attribute to the scripts by 'chmod +x install.sh && chmod +x generate_confs.py ', files under execute path should be
+```
+eru-barrel
+barrel.service
+install.sh
+generate_confs.py
+```
+* run './install.sh ${network_name}', replace network_name with the calico network name on your machine
+* you make check your network name by 'docker network ls', find network with driver name calico and scope global
+* auto install script will backup /etc/docker/daemon.json and /lib/systemd/system/docker.socket under current path
 * install.sh
 ```
 #!/bin/bash
