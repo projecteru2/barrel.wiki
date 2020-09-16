@@ -1,5 +1,4 @@
-* Use the following script to check calico namespace
-* Run with './check_namespace.py clouddev', the first argument is the name of calico network
+* Use the following script to check calico namespace, run with './check_namespace.py clouddev', the first argument is the name of calico network
 ```python
 #!/usr/bin/env python3
 
