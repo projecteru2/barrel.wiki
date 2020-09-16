@@ -8,11 +8,11 @@ export ETCD_ENDPOINTS=http://127.0.0.1:2379
 export DOCKERD_SOCKET_PATH=/var/run/docker.sock
 export BARREL_HOSTS=unix:///var/run/barrel.sock
 # if namespace of step.2 is 'libnetwork' other then your hostname, then uncomment the line below
-# export CALICO_LIBNETWORK_IFPREFIX=libnetwork
+# export CALICO_LIBNETWORK_NAMESPACE=libnetwork
 ```
 4. Execute eru-barrel with command below
 ```
-sudo --preserve-env=ETCD_ENDPOINTS --preserve-env=DOCKERD_SOCKET_PATH --preserve-env=BARREL_HOSTS --preserve-env=CALICO_LIBNETWORK_IFPREFIX ./eru-barrel
+sudo --preserve-env=ETCD_ENDPOINTS --preserve-env=DOCKERD_SOCKET_PATH --preserve-env=BARREL_HOSTS --preserve-env=CALICO_LIBNETWORK_NAMESPACE ./eru-barrel
 ```
 5. Create docker network
 ```
