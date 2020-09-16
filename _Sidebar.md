@@ -2,5 +2,6 @@
 * [Introduction](//github.com/projecteru2/barrel/wiki/Introduction)
 * [Install](//github.com/projecteru2/barrel/wiki/Install)
   * [Check Namespace](//github.com/projecteru2/barrel/wiki/Check-Namespace)
+  * [Running As Daemon](//github.com/projecteru2/barrel/wiki/Running-As-Daemon)
 * [Config](//github.com/projecteru2/barrel/wiki/Config)
 * [Quick Start](//github.com/projecteru2/barrel/wiki/Quick-Start)
