@@ -4,7 +4,7 @@
 ```
 calicoctl node run --node-image="calico/node:release-v3.4" --disable-docker-networking 
 ```
-* Check calico namespace on each machine, if the namespace is not the value of your host name, add to barrel.conf with CALICO_LIBNETWORK_NAMESPACE=${namespace}
+* If you have used minions/calico-libnetwork-plugin before, check calico namespace on each machine, if the namespace is not the value of your host name, add to barrel.conf with CALICO_LIBNETWORK_NAMESPACE=${namespace}
 
 # Use the following script to check calico namespace, run with './check_namespace.py clouddev', the first argument is the name of calico network (check it by 'docker network ls')
 ```python
