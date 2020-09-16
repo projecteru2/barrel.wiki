@@ -5,4 +5,4 @@
 * [Install As Daemon](//github.com/projecteru2/barrel/wiki/Install-As-Daemon)
 * [Config](//github.com/projecteru2/barrel/wiki/Config)
 * [Replace Docker Daemon Socket](//github.com/projecteru2/barrel/wiki/Replace-Docker-Daemon-Socket)
-* [Auto Install(Beta)]()
+* [Auto Install(Beta)](//github.com/projecteru2/barrel/wiki/Auto-Install(Beta))
