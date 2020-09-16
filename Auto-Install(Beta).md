@@ -1,3 +1,4 @@
+# Remember to read the chapter about Before Install
 * get the binary release and systemd config, put auto install scripts along with them, add execute attribute to the scripts by 'chmod +x install.sh && chmod +x generate_confs.py ', files under execute path should be
 ```
 eru-barrel
