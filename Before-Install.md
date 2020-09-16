@@ -1,4 +1,12 @@
-* Use the following script to check calico namespace, run with './check_namespace.py clouddev', the first argument is the name of calico network (check it by 'docker network ls')
+# Before Install
+* If you have minions installed already, remember to uninstall it before execute install.sh
+* If your node is running calico libnetwork plugin, remove the calico node and relaunch it with --disable-docker-networking
+```
+calicoctl node run --node-image="calico/node:release-v3.4" --disable-docker-networking 
+```
+* Check calico namespace on each machine, if the namespace is not the value of your host name, add to barrel.conf with CALICO_LIBNETWORK_NAMESPACE=${namespace}
+
+# Use the following script to check calico namespace, run with './check_namespace.py clouddev', the first argument is the name of calico network (check it by 'docker network ls')
 ```python
 #!/usr/bin/env python3
 
