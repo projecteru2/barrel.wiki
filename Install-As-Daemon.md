@@ -1,11 +1,3 @@
-# Before Install
-* If you have minions installed already, remember to uninstall it before execute install.sh
-* If your node is running calico libnetwork plugin, remove the calico node and relaunch it with --disable-docker-networking
-```
-calicoctl node run --node-image="calico/node:release-v3.4" --disable-docker-networking 
-```
-* Running the [Script](//github.com/projecteru2/barrel/wiki/Check-Namespace) to check namespace on each machine, if the namespace is not the value of your host name, add to barrel.conf with CALICO_LIBNETWORK_NAMESPACE=${namespace}
-
 # Install
 1. Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
 2. Create barrel.conf and eru-barrel.service, you may edit them according to [Config](//github.com/projecteru2/barrel/wiki/Config)
