@@ -7,7 +7,7 @@
 export ETCD_ENDPOINTS=http://127.0.0.1:2379
 export DOCKERD_SOCKET_PATH=/var/run/docker.sock
 export BARREL_HOSTS=unix:///var/run/barrel.sock
-# if namespace of step.2 is libnetwork other then your hostname, then uncomment the line below
+# if namespace of step.2 is 'libnetwork' other then your hostname, then uncomment the line below
 # export CALICO_LIBNETWORK_IFPREFIX=libnetwork
 ```
 4. Create docker network
