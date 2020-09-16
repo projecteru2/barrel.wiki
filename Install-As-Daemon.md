@@ -1,9 +1,12 @@
 # Before Install
-* If you have minions or calico libnetwork plugin installed already, remember to uninstall it before execute install.sh<br>
+* If you have minions installed already, remember to uninstall it before execute install.sh
+* If your node is running calico libnetwork plugin, remove the calico node and relaunch it with --disable-docker-networking
+```
+calicoctl node run --node-image="calico/node:release-v3.4" --disable-docker-networking 
+```
 * Running the [Script](//github.com/projecteru2/barrel/wiki/Check-Namespace) to check namespace on each machine 
 
-
-# Install by bin releases
+# Install
 1. Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
 2. Create barrel.conf and eru-barrel.service, you may edit them according to [Config](//github.com/projecteru2/barrel/wiki/Config)
 * barrel.conf
@@ -14,7 +17,7 @@ BARREL_HOSTS=unix:///var/run/barrel.sock
 ```
 
 * eru-barrel.service
-a. eru-barrel should start before docker.service, and want
+a. eru-barrel should start before docker.service
 ```
 [Unit]
 Description=Eru Docker Proxy
@@ -26,7 +29,7 @@ Before=docker.service
 [Service]
 Type=simple
 # set GOMAXPROCS to number of processors
-EnvironmentFile=-/etc/eru/barrel.conf
+EnvironmentFile=/etc/eru/barrel.conf
 ExecStart=/bin/bash -c "GOMAXPROCS=$(nproc) /usr/bin/eru-barrel"
 Restart=on-failure
 LimitNOFILE=65536
@@ -34,7 +37,7 @@ LimitNOFILE=65536
 [Install]
 WantedBy=multi-user.target
 ```
-3. Create install.sh and execute it, IF you have minions installed, DO UNINSTALL minions before execute install.sh
+3. Create install.sh and execute it, IF you have minions/calico-libnetwork-plugin installed, DO REMEMBER UNINSTALL minions/calico-libnetwork-plugin before execute install.sh
 ```
 #!/bin/bash
 declare -a FILES=( 
@@ -68,9 +71,3 @@ systemctl start eru-barrel.service
 
 echo "===barrel install success==="
 ```
-
-# Install from sources
-Download the sources, execute 'make build' under the root, you will have binary under root
-
-# Verify
-You may verify the install by [Quick Start](https://github.com/projecteru2/barrel/wiki/Quick-Start)
