@@ -41,6 +41,9 @@ do
   copy_file "${FILES[${i}]}" "${FILES[$((i + 1))]}"
 done
 
+echo "===restart docker daemon==="
+systemctl restart docker.service
+
 echo "===start service==="
 systemctl enable eru-barrel.service
 systemctl start eru-barrel.service
