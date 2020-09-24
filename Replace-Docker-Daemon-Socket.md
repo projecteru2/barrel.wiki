@@ -8,7 +8,7 @@ BARREL_HOSTS=unix:///var/run/docker.sock,https://10.22.12.88:2376
 
 # the following line is the dockerd unix socket path, changed it to other values
 # 
-DOCKERD_SOCKET_PATH=unix:///var/run/dockerd.sock
+BARREL_DOCKERD_PATH=unix:///var/run/dockerd.sock
 
 # Https port is on, tls certs should also be provided
 #
