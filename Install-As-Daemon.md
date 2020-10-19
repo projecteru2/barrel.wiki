@@ -150,6 +150,7 @@ LimitNOFILE=65536
 WantedBy=multi-user.target
 ```
 
+### Disable calico libnetwork plugin
 Find out which container is the calico-node on the current machine
 ```
 user:~/barrel$ docker ps | grep calico
@@ -169,7 +170,17 @@ user:~/barrel$ calicoctl node run --node-image="${calico_image}"
 
 If you have minions installed, UNINSTALL it 
 
-Execute install.sh, and barrel will be running
+### Install
+Now we have the following files
+```
+user:~/barrel$ ls
+eru-barrel
+README.md
+barrel.conf
+eru-barrel.service
+```
+The following script is install.sh, execute it, and barrel will be running<br>
+You may manually execute these commands
 ```
 #!/bin/bash
 if [ "$EUID" -ne 0 ]
