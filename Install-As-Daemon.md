@@ -4,7 +4,7 @@
 * barrel.conf
 ```
 ETCD_ENDPOINTS=http://127.0.0.1:2379
-DOCKERD_SOCKET_PATH=unix:///var/run/docker.sock
+BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
 BARREL_HOSTS=unix:///var/run/barrel.sock
 ```
 
