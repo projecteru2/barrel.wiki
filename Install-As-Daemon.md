@@ -9,13 +9,19 @@ README.md
 ```
 
 ### Check Environment
-Find out on which network your containers are running, calico-pool is the network on which containers are running by the following example
+Find out on which network your containers are running, 'calico-pool' is the network on which containers are running by the following example
 ```
 user:~/barrel$ docker network ls | grep calico
 923afd0245df76        calico-pool            calico              global
 ```
 
 Use the following script to check calico namespace, run with './check_namespace.py ${calico_network}'<br>
+```
+user:~/barrel$ ./check_namespace.py calico-pool
+created container 2b2af5552e0effa3d3b55877ced0930254f2c77c910a231568b1228989148d32
+container address = 10.11.120.2
+namespace = cloud-test-10-22-11-8
+```
 We will use the namespace later, so do remember it
 ```python
 #!/usr/bin/env python3
