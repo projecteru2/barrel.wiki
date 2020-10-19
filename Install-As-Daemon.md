@@ -174,7 +174,7 @@ If CALICO_LIBNETWORK_ENABLED is true, disable it
 user:~/barrel$ calicoctl node run --node-image="${calico_image}"
 ```
 
-If you have minions installed, UNINSTALL it 
+If CALICO_LIBNETWORK_ENABLED is false, check whether you have minions installed, otherwise UNINSTALL it 
 
 ### Install
 Now we have the following files
