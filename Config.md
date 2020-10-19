@@ -14,12 +14,12 @@ ETCD_ENDPOINTS=http://127.0.0.1:2379
 # if not provided it will have default value of 'unix:///var/run/docker.sock'
 # If you want to enable https, you should also provided with tls certs(see section #TLS certs )
 #
-BARREL_HOSTS=unix:///var/run/barrel.sock,http://127.0.0.1:8000
+BARREL_HOSTS=unix:///var/run/barrel.sock,http://127.0.0.1:2377
 
 # the following line is the dockerd unix socket path
 # if not provided it will have default value of 'unix:///var/run/dockerd.sock'
 # 
-DOCKERD_SOCKET_PATH=unix:///var/run/dockerd.sock
+BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
 
 # If you want to enable tls, fill the fields below
 #
