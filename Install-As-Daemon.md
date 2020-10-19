@@ -1,15 +1,135 @@
-# Install
-1. Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable
-2. Create barrel.conf and eru-barrel.service, you may edit them according to [Config](//github.com/projecteru2/barrel/wiki/Config)
-* barrel.conf
+## We assuming your server is running with ERU, if not, you may set up ERU enviroment first
+
+### Download Releases
+Download releases from [Releases](//github.com/projecteru2/barrel/releases) and unzip the archive, you will have main executable<br>
 ```
-ETCD_ENDPOINTS=http://127.0.0.1:2379
-BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
-BARREL_HOSTS=unix:///var/run/barrel.sock
+user:~/barrel$ ls
+eru-barrel
+README.md
 ```
 
-* eru-barrel.service
-a. eru-barrel should start before docker.service
+### Check Environment
+Find out on which network your containers are running, calico-pool is the network on which containers are running by the following example
+```
+user:~/barrel$ docker network ls | grep calico
+923afd0245df76        calico-pool            calico              global
+```
+
+Use the following script to check calico namespace, run with './check_namespace.py ${calico_network}'<br>
+We will use the namespace later, so do remember it
+```python
+#!/usr/bin/env python3
+
+import sys
+import subprocess
+from string import Template
+import json
+import re
+from typing import List, Tuple, Any
+
+white_spaces_regex = re.compile("\s+")
+
+def run(args: List[str]) -> Tuple[Any, Any]:
+  process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  return process.communicate()
+
+def create_container() -> str:
+  stdout, stderr = run(['docker', 'container', 'create', '--network', sys.argv[1], 'nginx'])
+  if stdout == b'':
+    raise Exception('create container error')
+  return stdout[:len(stdout) - 1].decode()
+
+def start_container(id: str):
+  stdout, stderr = run(['docker', 'container', 'start', id])
+  if stdout == b'':
+    raise Exception(
+      Template('start container $id failed, cause = $cause')
+        .substitute({'id': id, 'cause': stderr[:len(stderr) - 1].decode()})
+    )
+
+def inspect_container_addr(id: str) -> str:
+  stdout, stderr = run(['docker', 'container', 'inspect', id])
+  if stdout == b'':
+    raise Exception(
+      Template('inspect container $id failed, cause = $cause')
+        .substitute({'id': id, 'cause': stderr[:len(stderr) - 1].decode()})
+    )
+  result = stdout[:len(stdout) - 1].decode()
+  container_infos = json.loads(result)
+  if len(container_infos) != 1:
+    raise Exception(
+      Template('inspect container $id failed, cause = $cause')
+        .substitute({'id': id, 'cause': 'less then or more then one container is inspected'})
+    )
+  return container_infos[0]['NetworkSettings']['Networks'][sys.argv[1]]['IPAddress']
+
+def look_up_namespace(ip: str) -> str:
+  stdout, stderr = run(['calicoctl', 'get', '--all-namespaces', 'weps'])
+  if stdout == b'':
+    raise Exception(
+      Template('look up namespace by ip $ip failed, cause = $cause')
+        .substitute({'ip': ip, 'cause': stderr[:len(stderr) - 1].decode()})
+    )
+  table = stdout[:len(stdout) - 1].decode().split('\n')
+  if len(table) <= 1:
+    return ""
+  for line in table:
+    values = white_spaces_regex.split(line)
+    if len(values) >= 3 and values[3].startswith(ip):
+      return values[0]
+  return ""
+
+def remove_container(id: str):
+  stdout, stderr = run(['docker', 'container', 'rm', id, '--force'])
+  if stdout == b'':
+    raise Exception(
+      Template('remove container $id failed, cause = $cause')
+        .substitute({'id': id, 'cause': stderr[:len(stderr) - 1].decode()})
+    )
+
+def main():
+  containerID = create_container()
+  print("created container " + containerID)
+  start_container(containerID)
+  address = inspect_container_addr(containerID)
+  print("container address = " + address)
+  print("namespace = " + look_up_namespace(address))
+  remove_container(containerID)
+
+if __name__ == '__main__':
+  sys.exit(main())
+```
+
+### Create barrel.conf
+Create barrel.conf, this is the enviroment variable barrel will use
+You may edit it according to [Config](//github.com/projecteru2/barrel/wiki/Config)<br>
+```
+# part of barrel.conf
+# your etcd endpoints on which calico meta is saved
+ETCD_ENDPOINTS=http://127.0.0.1:2379
+# docker daemon unix socket path, by default it is the value below
+BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
+# barrel host, working as docker endpoints, you may use schema starts with unix/http/https
+BARREL_HOSTS=unix:///var/run/barrel.sock,http://0.0.0.0:2377
+```
+
+If you are trying to use https to encrypt your connection, you should also filling the ca cert and key files
+```
+# part of barrel.conf
+BARREL_TLS_CERT_FILE_PATH=/etc/docker/tls/server.crt
+BARREL_TLS_KEY_FILE_PATH=/etc/docker/tls/server.key
+```
+
+
+If the calico namespace you got a few moment before is not the value of your host name, add it to barrel.conf 
+```
+# part of barrel.conf
+CALICO_LIBNETWORK_NAMESPACE=${namespace}
+```
+
+### Create barrel.conf
+Create eru-barrel.service, This is the systemd config of barrel<br>
+You may edit it according to [Config](//github.com/projecteru2/barrel/wiki/Config)<br>
 ```
 [Unit]
 Description=Eru Docker Proxy
@@ -29,9 +149,34 @@ LimitNOFILE=65536
 [Install]
 WantedBy=multi-user.target
 ```
-3. Create install.sh and execute it, IF you have minions/calico-libnetwork-plugin installed, DO REMEMBER UNINSTALL minions/calico-libnetwork-plugin before execute install.sh
+
+Find out which container is the calico-node on the current machine
+```
+user:~/barrel$ docker ps | grep calico
+3da67adi8bfd3f        calico/node:release-v3.10                        "start_runit"            1 months ago       Up 1 hours
+```
+
+Check whether the calico-node is running with libnetwork
+```
+user:~/barrel$ docker container inspect ${calico_container_id} | grep 
+"CALICO_LIBNETWORK_ENABLED=false",
+```
+
+If CALICO_LIBNETWORK_ENABLED is true, disable it
+```
+user:~/barrel$ calicoctl node run --node-image="${calico_image}"
+```
+
+If you have minions installed, UNINSTALL it 
+
+Execute install.sh, and barrel will be running
 ```
 #!/bin/bash
+if [ "$EUID" -ne 0 ]
+  then echo "Please run as root"
+  exit
+fi
+
 declare -a FILES=( 
   "barrel.conf" "/etc/eru/"
   "eru-barrel" "/usr/bin/"
