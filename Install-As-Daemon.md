@@ -226,6 +226,11 @@ systemctl start eru-barrel.service
 echo "===barrel install success==="
 ```
 
+## Deploy Fixed IP Containers
+
+You may create new pods and nodes to deploy fixed ip containers, how ever you can use the existed nodes to deploy also. <br>
+To deploy fixed ip container on existed nodes, you should modify these node, force them to connect barrel endpoints.
+
 ### Replace Eru Node Endpoint Metadata
 
 You may find the prefix of eru etcd metadata in '/etc/eru/core.yaml' <br>
