@@ -226,6 +226,7 @@ systemctl start eru-barrel.service
 echo "===barrel install success==="
 ```
 
+
 ## Deploy Fixed IP Containers
 
 You may create new pods and nodes to deploy fixed ip containers, how ever you can use the existed nodes to deploy also. <br>
