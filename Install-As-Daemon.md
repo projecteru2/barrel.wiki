@@ -258,3 +258,11 @@ Update the metadata using barrel endpoint by 'etcdctl put /${eru_prefix}/node/${
 ```
 user:~/barrel$ etcdctl put /eru/node/test:pod/test-node-10-10-10-10 '{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2377","podname":"spp", ...}'
 ```
+
+### Manage Containers Via Docker Client
+
+You can using 'docker -H unix:///var/run/barrel.sock' to manage containers via barrel proxy.<br>
+You can try an alias to make sure you are operating via barrel proxy.<br>
+```
+user:~/barrel$ alias docker='docker -H unix:///var/run/barrel.sock'
+```
