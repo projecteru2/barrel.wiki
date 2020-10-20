@@ -225,3 +225,30 @@ systemctl start eru-barrel.service
 
 echo "===barrel install success==="
 ```
+
+### Replace Eru Node Endpoint Metadata
+
+You may find the prefix of eru etcd metadata in '/etc/eru/core.yaml' <br>
+```
+user:~/barrel$ cat /etc/eru/core.yaml
+# ...
+etcd:
+    machines:
+        - "http://127.0.0.1:2379"
+    prefix: "/eru"
+    lock_prefix: "eru/_lock"
+# ...
+```
+
+Get the node metadata by 'etcdctl get /${eru_prefix}/node/${pod_name}:pod/${node_name}' <br>
+You may search the full key by 'etcdctl get /${eru_prefix}/node --prefix'
+```
+user:~/barrel$ etcdctl get /eru/node/test:pod/test-node-10-10-10-10
+{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2376","podname":"spp", ...}
+```
+
+Update the metadata using barrel endpoint by 'etcdctl put /${eru_prefix}/node/${pod_name}:pod/${node_name} ${new_node_meta_data}'<br>
+* It's risky so test it on dev environment before operating on production environment
+```
+user:~/barrel$ etcdctl put /eru/node/test:pod/test-node-10-10-10-10 '{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2377","podname":"spp", ...}'
+```
