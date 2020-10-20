@@ -171,7 +171,7 @@ user:~/barrel$ docker container inspect ${calico_container_id} | grep CALICO_LIB
 
 If CALICO_LIBNETWORK_ENABLED is true, disable it
 ```
-user:~/barrel$ calicoctl node run --node-image="${calico_image} --disable-docker-networking"
+user:~/barrel$ calicoctl node run --node-image="${calico_image}" --disable-docker-networking
 ```
 
 If CALICO_LIBNETWORK_ENABLED is false, check whether you have minions installed, otherwise UNINSTALL it 
