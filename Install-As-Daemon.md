@@ -234,7 +234,7 @@ To deploy fixed ip container on existed nodes, you should modify these node, for
 
 ### Replace Eru Node Endpoint Metadata
 
-You may find the prefix of eru etcd metadata in '/etc/eru/core.yaml' <br>
+You may find the prefix of eru etcd metadata in '/etc/eru/core.yaml', this should be done at host machine of eru-core <br>
 ```
 user:~/barrel$ cat /etc/eru/core.yaml
 # ...
