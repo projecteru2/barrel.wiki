@@ -133,7 +133,7 @@ If the calico namespace you got a few moment before is not the value of your hos
 CALICO_LIBNETWORK_NAMESPACE=${namespace}
 ```
 
-### Create barrel.conf
+### Create eru-barrel.service
 Create eru-barrel.service, This is the systemd config of barrel<br>
 You may edit it according to [Config](//github.com/projecteru2/barrel/wiki/Config)<br>
 ```
