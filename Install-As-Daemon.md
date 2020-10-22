@@ -246,17 +246,30 @@ etcd:
 # ...
 ```
 
-Get the node metadata by 'etcdctl get /${eru_prefix}/node/${pod_name}:pod/${node_name}' <br>
+Get the node metadata by following method, you should modify both of the values under different key mentioned below<br>
+```
+etcdctl get /${eru_prefix}/node/${pod_name}:pod/${node_name}
+etcdctl get /${eru_prefix}/node/${node_name}
+```
+
 You may search the full key by 'etcdctl get /${eru_prefix}/node --prefix'
 ```
 user:~/barrel$ etcdctl get /eru/node/test:pod/test-node-10-10-10-10
 {"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2376","podname":"spp", ...}
+
+user:~/barrel$ etcdctl get /eru/node/test-node-10-10-10-10
+{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2376","podname":"spp", ...}
 ```
 
-Update the metadata using barrel endpoint by 'etcdctl put /${eru_prefix}/node/${pod_name}:pod/${node_name} ${new_node_meta_data}'<br>
+Update the metadata using barrel endpoint by
+```
+etcdctl put /${eru_prefix}/node/${pod_name}:pod/${node_name} ${new_node_meta_data}
+etcdctl put /${eru_prefix}/node/${node_name} ${new_node_meta_data}
+```
 * It's risky so test it on dev environment before operating on production environment
 ```
 user:~/barrel$ etcdctl put /eru/node/test:pod/test-node-10-10-10-10 '{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2377","podname":"spp", ...}'
+user:~/barrel$ etcdctl put /eru/node/test-node-10-10-10-10 '{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2377","podname":"spp", ...}'
 ```
 
 ### Manage Containers Via Docker Client
@@ -266,3 +279,5 @@ You can try an alias to make sure you are operating via barrel proxy.<br>
 ```
 user:~/barrel$ alias docker='docker -H unix:///var/run/barrel.sock'
 ```
+
+## Validation
