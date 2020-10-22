@@ -305,6 +305,11 @@ user:~/barrel$ docker -H unix:///var/run/barrel.sock container inspect 4271a67a8
 ```
 
 You can also restart it to observe whether its address changes<br>
+After the validation, remember to remove the container VIA BARREL SOCKET<br>
+```
+user:~/barrel$ docker -H unix:///var/run/barrel.sock container rm 4271a67a8b79 --force
+```
+
 
 You may try alias docker in case you forget to connect via barrel socket
 ```
@@ -341,4 +346,9 @@ EOF
 You can deploy it via eru-cli
 ```
 user:~/barrel$ eru-cli container deploy --image busybox:latest --pod ${your_pod} --entry nc8080 --node ${the_node_you_want_to_varify} --network ${network_you_want_to_deploy_on} ok-fixed.yaml
+```
+
+Then you can check on whether the address of the container is fixed the same way as check on each machine
+```
+user:~/barrel$ docker -H unix:///var/run/barrel.sock container inspect 4271a67a8b79
 ```
