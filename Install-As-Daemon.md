@@ -280,4 +280,65 @@ You can try an alias to make sure you are operating via barrel proxy.<br>
 user:~/barrel$ alias docker='docker -H unix:///var/run/barrel.sock'
 ```
 
+
 ## Validation
+
+### Validate on local machine
+
+Create a container with fixed-ip label, and check whether the ipam config is in network config<br>
+You MUST do it via barrel socket 'docker -H unix:///var/run/barrel.sock ...'
+```
+user:~/barrel$ docker -H unix:///var/run/barrel.sock container create --network ${your_calico_network_name} --label fixed-ip nginx
+4271a67a8b79
+user:~/barrel$ docker -H unix:///var/run/barrel.sock container inspect 4271a67a8b79
+[
+  {
+    ...
+    "Networks": {
+      "${your_calico_network_name}": {
+        IPAMConfig": {
+          "IPv4Address": "10.10.10.10"
+        },
+    ...
+  }
+]
+```
+
+You can also restart it to observe whether its address changes<br>
+
+You may try alias docker in case you forget to connect via barrel socket
+```
+user:~/barrel$ alias docker="docker -H unix:///var/run/barrel.sock"
+```
+
+### Validate via eru
+
+After you have modified eru nodes metadata or created new eru nodes, you can validate fixed ip function on eru<br>
+The following script describes an http application which will only response with http 200 ok<br>
+```
+user:~/barrel$ cat << EOF > ok-fixed.yaml
+appname: echo
+entrypoints:
+  nc8080:
+    cmd: '/bin/ash -c "while true; do { echo -ne \"HTTP/1.0 200 OK\r\nContent-Length: 0\r\n\r\n\"; } | nc -l -p 8080; done"'
+    publish:
+      - 8080
+    healthcheck:
+      http_port: 8080
+      code: 200
+  nc9080:
+    cmd: '/bin/ash -c "while true; do { echo -ne \"HTTP/1.0 200 OK\r\nContent-Length: 0\r\n\r\n\"; } | nc -l -p 9080; done"'
+    publish:
+      - 9080
+    healthcheck:
+      http_port: 9080
+      code: 200
+labels:
+  fixed-ip: true
+EOF
+```
+
+You can deploy it via eru-cli
+```
+user:~/barrel$ eru-cli container deploy --image busybox:latest --pod ${your_pod} --entry nc8080 --node ${the_node_you_want_to_varify} --network ${network_you_want_to_deploy_on} ok-fixed.yaml
+```
