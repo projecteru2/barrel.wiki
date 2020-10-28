@@ -272,6 +272,8 @@ user:~/barrel$ etcdctl put /eru/node/test:pod/test-node-10-10-10-10 '{"name":"te
 user:~/barrel$ etcdctl put /eru/node/test-node-10-10-10-10 '{"name":"test-node-10-10-10-10","endpoint":"tcp://10.10.10.10:2377","podname":"spp", ...}'
 ```
 
+You MUST RESTART eru-core to make node endpoint modification to take effect
+
 ### Manage Containers Via Docker Client
 
 You can using 'docker -H unix:///var/run/barrel.sock' to manage containers via barrel proxy.<br>
