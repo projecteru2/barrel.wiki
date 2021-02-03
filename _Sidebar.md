@@ -1,6 +1,5 @@
 * [Home](//github.com/projecteru2/barrel/wiki)
 * [Introduction](//github.com/projecteru2/barrel/wiki/Introduction)
-* [Before Install](//github.com/projecteru2/barrel/wiki/Before-Install)
 * [Quick Start](//github.com/projecteru2/barrel/wiki/Quick-Start)
 * [Install As Daemon](//github.com/projecteru2/barrel/wiki/Install-As-Daemon)
 * [Config](//github.com/projecteru2/barrel/wiki/Config)
