@@ -1,10 +1,7 @@
 * [Home](//github.com/projecteru2/barrel/wiki)
 * [Introduction](//github.com/projecteru2/barrel/wiki/Introduction)
 * [Quick Start](//github.com/projecteru2/barrel/wiki/Quick-Start)
-* Install
-1. [Setup Calico](//github.com/projecteru2/barrel/wiki/Setup-Calico)
-2. [Install Barrel](//github.com/projecteru2/barrel/wiki/Install-As-Daemon)
-3. [Setup Eru](//github.com/projecteru2/barrel/wiki/Setup-Eru)
+* [Install](//github.com/projecteru2/barrel/wiki/Install-As-Daemon)
 * [Config](//github.com/projecteru2/barrel/wiki/Config)
 * [Replace Docker Daemon Socket](//github.com/projecteru2/barrel/wiki/Replace-Docker-Daemon-Socket)
 * [Auto Install(Beta)](//github.com/projecteru2/barrel/wiki/Auto-Install(Beta))
