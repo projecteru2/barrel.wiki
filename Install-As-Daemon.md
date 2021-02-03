@@ -9,6 +9,7 @@ README.md
 ```
 
 ### Check Environment
+If you have minions installed before, you should check Environment first. Otherwise skip this stage.
 Find out on which network your containers are running, 'calico-pool' is the network on which containers are running by the following example
 ```
 user:~/barrel$ docker network ls | grep calico
@@ -111,6 +112,8 @@ Create barrel.conf, this is the enviroment variable barrel will use
 You may edit it according to [Config](//github.com/projecteru2/barrel/wiki/Config)<br>
 ```
 # part of barrel.conf
+# the name of your calico node, check it by calicoctl get no, if it's the same with your hostname, you may leave it blank
+HOSTNAME=calico0
 # your etcd endpoints on which calico meta is saved
 ETCD_ENDPOINTS=http://127.0.0.1:2379
 # docker daemon unix socket path, by default it is the value below
