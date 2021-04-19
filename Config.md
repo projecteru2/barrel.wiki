@@ -25,6 +25,7 @@ BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
 # currently will clean source of mount when type = bind 
 # in order not to clean persistant folder, will do a prefix match
 # the following sample shows when mount source = /data/rds/xxxx/xxxx will be clean
+# introduced in and after 21.04.19-rc version
 #
 # BARREL_RESOURCE_PATHS=/data/rds
 
