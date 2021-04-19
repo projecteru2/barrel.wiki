@@ -21,6 +21,13 @@ BARREL_HOSTS=unix:///var/run/barrel.sock,http://127.0.0.1:2377
 # 
 BARREL_DOCKERD_PATH=unix:///var/run/docker.sock
 
+# the following line is the resource need to clean after container removed
+# currently will clean source of mount when type = bind 
+# in order not to clean persistant folder, will do a prefix match
+# the following sample shows when mount source = /data/rds/xxxx/xxxx will be clean
+#
+# BARREL_RESOURCE_PATHS=/data/rds
+
 # If you want to enable tls, fill the fields below
 #
 # BARREL_TLS_CERT_FILE_PATH=/etc/docker/tls/server-cert.pem
